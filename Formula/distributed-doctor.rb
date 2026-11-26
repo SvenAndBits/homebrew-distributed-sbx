@@ -12,21 +12,21 @@ require_relative "../lib/github_cli_download_strategy"
 class DistributedDoctor < Formula
   desc "Diagnose a distributed-sbx installation on this machine"
   homepage "https://github.com/SvenAndBits/distributed-sbx"
-  version "1.0.0"
+  version "1.1.0"
   license :cannot_represent
 
   depends_on macos: :tahoe
 
   on_macos do
     on_arm do
-      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.0.0/distributed-doctor_1.0.0_darwin_arm64.tar.gz",
+      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.1.0/distributed-doctor_1.1.0_darwin_arm64.tar.gz",
           using: GitHubCliDownloadStrategy
-      sha256 "d01cb69e38e995f4e06d2ce7fbab07f25980098d00453d26918337c04b072847"
+      sha256 "c7ddb4c36d27c95c5a6c627dfd4efcd2e161801a3c06a0c66340878d0294c7dd"
     end
     on_intel do
-      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.0.0/distributed-doctor_1.0.0_darwin_amd64.tar.gz",
+      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.1.0/distributed-doctor_1.1.0_darwin_amd64.tar.gz",
           using: GitHubCliDownloadStrategy
-      sha256 "6a11e499350d46a2d67630c0fd66b6dbe7e807b2b8812823f8c4d4016c774cfa"
+      sha256 "6dbc7ea4e5e65c203f4128184eac25394d370bfc32ccfd18f663ac49afeb532b"
     end
   end
 

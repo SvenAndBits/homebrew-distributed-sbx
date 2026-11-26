@@ -11,7 +11,7 @@ require_relative "../lib/github_cli_download_strategy"
 class DistributedNode < Formula
   desc "Run sandboxed topics in microVMs, driven from a hub elsewhere"
   homepage "https://github.com/SvenAndBits/distributed-sbx"
-  version "1.0.0"
+  version "1.1.0"
   license :cannot_represent
 
   # Apple Silicon only: a node runs every topic in a microVM, and the sandbox
@@ -19,9 +19,9 @@ class DistributedNode < Formula
   depends_on arch: :arm64
   depends_on macos: :tahoe
 
-  url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.0.0/distributed-node_1.0.0_darwin_arm64.tar.gz",
+  url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.1.0/distributed-node_1.1.0_darwin_arm64.tar.gz",
       using: GitHubCliDownloadStrategy
-  sha256 "f90150d6ba27621621bd803794f4a0e3f13266c63c666f0a1416fc2c48c37b8a"
+  sha256 "51fe49d74af6132863aad269c1b2f23bae7d34755d86fd2d66a7d9f2d4def2f4"
 
   # The node formats, checks, grows and repairs the ext4 disks a managed
   # sandbox's Docker lives on. Keg-only in Homebrew; the node looks in the keg.
@@ -75,6 +75,13 @@ class DistributedNode < Formula
   service do
     run [opt_bin/"distributed-node", "serve", "--env-file", "#{Dir.home}/.config/distributed/node.env"]
     keep_alive true
+    # launchd's ExitTimeOut: the node stops its sandbox VMs (8 seconds), waits
+    # for the hub's acknowledgement (5 seconds) and shuts down its API server
+    # (5 seconds) before it exits, which the 20-second default leaves little
+    # margin for (docs/idl/0112). The service block runs on Homebrew's service
+    # DSL, which has stop_timeout from Homebrew 6.0.13 on; an older Homebrew
+    # raises NoMethodError on it, so the key is set only where it exists.
+    stop_timeout 30 if respond_to?(:stop_timeout)
     working_dir var
     log_path var/"log/distributed-node.log"
     error_log_path var/"log/distributed-node.log"

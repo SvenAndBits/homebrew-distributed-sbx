@@ -10,21 +10,21 @@ require_relative "../lib/github_cli_download_strategy"
 class DistributedHubd < Formula
   desc "The hub daemon: node registry, enrollment, and the tunnels nodes dial out on"
   homepage "https://github.com/SvenAndBits/distributed-sbx"
-  version "1.0.0"
+  version "1.1.0"
   license :cannot_represent
 
   depends_on macos: :tahoe
 
   on_macos do
     on_arm do
-      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.0.0/distributed-hubd_1.0.0_darwin_arm64.tar.gz",
+      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.1.0/distributed-hubd_1.1.0_darwin_arm64.tar.gz",
           using: GitHubCliDownloadStrategy
-      sha256 "3e0356fd299b3bd2167b6d82b5b32cb22b1520acc9eaaee5607df231b3dde8bf"
+      sha256 "ded6a8b4558ca5f363d624a64d8d68f893a8df1c3eb2136c8dfc27000518ba64"
     end
     on_intel do
-      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.0.0/distributed-hubd_1.0.0_darwin_amd64.tar.gz",
+      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.1.0/distributed-hubd_1.1.0_darwin_amd64.tar.gz",
           using: GitHubCliDownloadStrategy
-      sha256 "d293c24f4d5f65cd718643341436039c937b764f5eb6311915e12f882c84f1f8"
+      sha256 "d283f4da1a3a7fe908a409794a5148ade7da25cb8798cb7dfe26bc2eab2494e7"
     end
   end
 
