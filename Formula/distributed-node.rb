@@ -11,17 +11,17 @@ require_relative "../lib/github_cli_download_strategy"
 class DistributedNode < Formula
   desc "Run sandboxed topics in microVMs, driven from a hub elsewhere"
   homepage "https://github.com/SvenAndBits/distributed-sbx"
-  version "1.1.0"
-  license :cannot_represent
+  version "2.0.0"
+  license "AGPL-3.0-only"
 
   # Apple Silicon only: a node runs every topic in a microVM, and the sandbox
   # runtime has no Intel macOS build.
   depends_on arch: :arm64
   depends_on macos: :tahoe
 
-  url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.1.0/distributed-node_1.1.0_darwin_arm64.tar.gz",
+  url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-node_2.0.0_darwin_arm64.tar.gz",
       using: GitHubCliDownloadStrategy
-  sha256 "51fe49d74af6132863aad269c1b2f23bae7d34755d86fd2d66a7d9f2d4def2f4"
+  sha256 "1bac23d3f36f790d037d18be95aa2e3766195884d4198e5cfab1540e3c0e72f9"
 
   # The node formats, checks, grows and repairs the ext4 disks a managed
   # sandbox's Docker lives on. Keg-only in Homebrew; the node looks in the keg.
@@ -56,6 +56,7 @@ class DistributedNode < Formula
     libexec.install "share"
     libexec.install "runtime" if File.directory?("runtime")
     Dir["distributed-guest_linux_*.img"].each { |image| libexec.install image }
+    doc.install "THIRD_PARTY_NOTICES"
     bin.install_symlink libexec/"distributed-node"
     bin.install_symlink libexec/"distributed-vault"
     bin.install_symlink libexec/"distributed-fleet"

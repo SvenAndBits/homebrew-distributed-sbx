@@ -10,21 +10,21 @@ require_relative "../lib/github_cli_download_strategy"
 class DistributedClaudeDesktop < Formula
   desc "List the hub's topics as SSH hosts in Claude Desktop"
   homepage "https://github.com/SvenAndBits/distributed-sbx"
-  version "1.1.0"
-  license :cannot_represent
+  version "2.0.0"
+  license "AGPL-3.0-only"
 
   depends_on macos: :tahoe
 
   on_macos do
     on_arm do
-      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.1.0/distributed-claude-desktop_1.1.0_darwin_arm64.tar.gz",
+      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-claude-desktop_2.0.0_darwin_arm64.tar.gz",
           using: GitHubCliDownloadStrategy
-      sha256 "c9457b0b4060b3069e529f5a1fec25c68a114b66cba5cbee3ab7ee87ca9a4eb2"
+      sha256 "08eea11644479de44b9b3bdfa80eb3c89be06d9139206dc9b13e3296581ce104"
     end
     on_intel do
-      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.1.0/distributed-claude-desktop_1.1.0_darwin_amd64.tar.gz",
+      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-claude-desktop_2.0.0_darwin_amd64.tar.gz",
           using: GitHubCliDownloadStrategy
-      sha256 "4e451dd0825a3e89040463fd65725450d04e355e0b17cdb7aa3f0d3c68618a91"
+      sha256 "f070f6084c382440b9b9e9bbbb89d7024bf14e865ba0eac58da2465a3866795a"
     end
   end
 
@@ -34,6 +34,7 @@ class DistributedClaudeDesktop < Formula
 
   def install
     bin.install "distributed-claude-desktop"
+    doc.install "THIRD_PARTY_NOTICES"
   end
 
   def caveats

@@ -14,10 +14,10 @@
 require_relative "../lib/github_cli_download_strategy"
 
 cask "distributed" do
-  version "1.1.0"
-  sha256 "928f8e90170f6d8fbc2a2adb2bca957c9a688ddf39f7dcf8d7fb6c4f91dda9ee"
+  version "2.0.0"
+  sha256 "6dbdbc6441047150f22ba810739c5c3216c98b8a3780f2971252face66227b5c"
 
-  url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v1.1.0/distributed-app_1.1.0_darwin_arm64.dmg",
+  url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-app_2.0.0_darwin_arm64.dmg",
       using: GitHubCliDownloadStrategy
   name "Distributed"
   desc "Sandboxed topics across machines"
