@@ -7,7 +7,6 @@
 # No `service` block, and that is the whole difference from the other two
 # formulae here: the doctor is a command somebody runs, not a daemon Homebrew
 # keeps alive.
-require_relative "../lib/github_cli_download_strategy"
 
 class DistributedDoctor < Formula
   desc "Diagnose a distributed-sbx installation on this machine"
@@ -19,23 +18,16 @@ class DistributedDoctor < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-doctor_2.0.0_darwin_arm64.tar.gz",
-          using: GitHubCliDownloadStrategy
-      sha256 "d4fc958e60d48f7742f7188012295812ee994118aaabb27d28802376230bd653"
+      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-doctor_2.0.0_darwin_arm64.tar.gz"
+      sha256 "d4c693b73a4fe61a309d0b103267c11a8f0f1c0566c6d7626a4062fc9e4fe1e7"
     end
     on_intel do
-      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-doctor_2.0.0_darwin_amd64.tar.gz",
-          using: GitHubCliDownloadStrategy
-      sha256 "66fb402d0b4970bcff30dfcc3479f74bbc1a1e99b8371ef62fbdf6cd595eccfa"
+      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-doctor_2.0.0_darwin_amd64.tar.gz"
+      sha256 "578bcc82ab8f654ee45f2de5f90d891ab139a7e8f863fafa0916dd42f982fab4"
     end
   end
 
-  # No `depends_on "gh"`, deliberately: the download happens before dependencies
-  # are installed, and this download needs `gh` to authenticate. Declaring it
-  # would be a dependency that arrives too late to be the one that is needed.
-  # The tap's README says to install and log into `gh` first.
-  #
-  # And no `depends_on` on either daemon. "There is nothing installed on this
+  # No `depends_on` on either daemon. "There is nothing installed on this
   # machine" is one of the answers the doctor exists to give, so a formula that
   # installed a node first would install the thing it was asked to look for.
 

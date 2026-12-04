@@ -6,7 +6,6 @@
 #
 # macOS only, deliberately. Linux has the .deb, which knows about systemd and
 # about /etc; a bottle-less formula there would be a worse version of it.
-require_relative "../lib/github_cli_download_strategy"
 
 class DistributedNode < Formula
   desc "Run sandboxed topics in microVMs, driven from a hub elsewhere"
@@ -19,19 +18,12 @@ class DistributedNode < Formula
   depends_on arch: :arm64
   depends_on macos: :tahoe
 
-  url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-node_2.0.0_darwin_arm64.tar.gz",
-      using: GitHubCliDownloadStrategy
-  sha256 "1bac23d3f36f790d037d18be95aa2e3766195884d4198e5cfab1540e3c0e72f9"
+  url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-node_2.0.0_darwin_arm64.tar.gz"
+  sha256 "01351fb27b34829929661c4ea4441167854cb44e3b0e892951e6e0f6d3eddadf"
 
   # The node formats, checks, grows and repairs the ext4 disks a managed
   # sandbox's Docker lives on. Keg-only in Homebrew; the node looks in the keg.
   depends_on "e2fsprogs"
-
-  # Not `depends_on "gh"`, though the node's default checkout command is
-  # `gh repo clone`: the download happens before dependencies are installed, and
-  # this download needs `gh` to authenticate, so declaring it would be a
-  # dependency that arrives too late to be the one that is needed. The tap's
-  # README says to install and log into `gh` first.
 
   # The tarball is more than a binary: it carries the sandbox
   # runtime (msb, libkrunfw and the Go FFI, from the pinned fork release) and the

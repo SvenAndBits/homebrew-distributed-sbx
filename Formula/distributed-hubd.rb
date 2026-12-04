@@ -5,7 +5,6 @@
 # copy in the tap: it is overwritten by the next release.
 #
 # The daemon only. The hub's app ships as the desktop app.
-require_relative "../lib/github_cli_download_strategy"
 
 class DistributedHubd < Formula
   desc "The hub daemon: node registry, enrollment, and the tunnels nodes dial out on"
@@ -17,21 +16,14 @@ class DistributedHubd < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-hubd_2.0.0_darwin_arm64.tar.gz",
-          using: GitHubCliDownloadStrategy
-      sha256 "82b4cc7ca0d600840e0c7e870619b68210fb0991dbd2fa263944e8f2029ea6bb"
+      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-hubd_2.0.0_darwin_arm64.tar.gz"
+      sha256 "6a3a0486457ea9110a19ad0d355ee130f3e36ab6a758f8b26920cd329569cc44"
     end
     on_intel do
-      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-hubd_2.0.0_darwin_amd64.tar.gz",
-          using: GitHubCliDownloadStrategy
-      sha256 "a95f9af3811289b456e97655abba839efe1d1ad82a91c6f9eb12e31893e09126"
+      url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-hubd_2.0.0_darwin_amd64.tar.gz"
+      sha256 "dc772c6427736efdec545bc6afbb04472e6fdcefa2d3267444c6ef4932822e45"
     end
   end
-
-  # No `depends_on "gh"`, deliberately: the download happens before dependencies
-  # are installed, and this download needs `gh` to authenticate. Declaring it
-  # would be a dependency that arrives too late to be the one that is needed.
-  # The tap's README says to install and log into `gh` first.
 
   def install
     bin.install "distributed-hubd"

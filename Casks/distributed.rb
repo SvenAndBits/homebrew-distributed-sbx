@@ -11,14 +11,12 @@
 # Rendered later than the two formulae, and by a different script, because the
 # thing it hashes is built by a different job on a different machine: the .dmg
 # does not exist yet when `make brew` runs.
-require_relative "../lib/github_cli_download_strategy"
 
 cask "distributed" do
   version "2.0.0"
-  sha256 "6dbdbc6441047150f22ba810739c5c3216c98b8a3780f2971252face66227b5c"
+  sha256 "f2fdd488a0902e7bb886f9c42168c8433264909ea0f29569f8053026d584d023"
 
-  url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-app_2.0.0_darwin_arm64.dmg",
-      using: GitHubCliDownloadStrategy
+  url "https://github.com/SvenAndBits/distributed-sbx/releases/download/v2.0.0/distributed-app_2.0.0_darwin_arm64.dmg"
   name "Distributed"
   desc "Sandboxed topics across machines"
   homepage "https://github.com/SvenAndBits/distributed-sbx"
